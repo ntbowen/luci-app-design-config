@@ -17,6 +17,7 @@ end
 
 function write_config_json(uci)
 	local fields = { 'mode', 'navbar', 'navbar_proxy', 'accent_color', 'bg_color',
+	                 'header_color', 'sidebar_color', 'card_color',
 	                 'wallpaper_url', 'wallpaper_mode', 'wallpaper_interval' }
 	local parts = {}
 	for _, key in ipairs(fields) do
@@ -34,6 +35,7 @@ function action_main()
 
 	local cfg = {}
 	local fields = { 'mode', 'navbar', 'navbar_proxy', 'accent_color', 'bg_color',
+	                 'header_color', 'sidebar_color', 'card_color',
 	                 'wallpaper_url', 'wallpaper_mode', 'wallpaper_interval' }
 	for _, k in ipairs(fields) do
 		cfg[k] = uci:get_first('design', 'global', k) or ''
@@ -49,6 +51,7 @@ function action_save()
 	http.prepare_content('application/json')
 
 	local fields = { 'mode', 'navbar', 'navbar_proxy', 'accent_color', 'bg_color',
+	                 'header_color', 'sidebar_color', 'card_color',
 	                 'wallpaper_url', 'wallpaper_mode', 'wallpaper_interval' }
 	local safe_color = function(s) return s and s:match('^#[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]') end
 	local safe_url   = function(s)
@@ -59,7 +62,7 @@ function action_save()
 	for _, key in ipairs(fields) do
 		local val = http.formvalue(key)
 		if val ~= nil then
-			if (key == 'accent_color' or key == 'bg_color') and val ~= '' and not safe_color(val) then
+			if (key == 'accent_color' or key == 'bg_color' or key == 'header_color' or key == 'sidebar_color' or key == 'card_color') and val ~= '' and not safe_color(val) then
 				http.write('{"ok":false,"err":"invalid color"}')
 				return
 			end

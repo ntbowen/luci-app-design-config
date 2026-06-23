@@ -146,6 +146,54 @@
       <% end %>
     </div>
     <p class="dc-hint"><%:Leave empty to use theme default%></p>
+
+    <div class="dc-field">
+      <span class="dc-field-label"><%:Header color%></span>
+      <div class="dc-color-row">
+        <input type="color" id="dc-header-picker" class="dc-color-picker"
+               value="<%=cfg.header_color~='' and cfg.header_color or '#ffffff'%>">
+        <input type="text"  id="dc-header-text"   class="dc-input dc-color-input"
+               placeholder="#ffffff" value="<%=cfg.header_color%>">
+      </div>
+    </div>
+    <div class="dc-presets">
+      <% for _, c in ipairs({'#ffffff','#f2f3f5','#000000','#0d1117','#1a1a2e','#1e2a3a','#2d2d2d','#161b22'}) do %>
+      <div class="dc-preset" style="background:<%=c%>;border:1px solid rgba(128,128,128,.3)" data-color="<%=c%>" data-target="header" title="<%=c%>"></div>
+      <% end %>
+    </div>
+    <p class="dc-hint"><%:Leave empty to use theme default%></p>
+
+    <div class="dc-field">
+      <span class="dc-field-label"><%:Sidebar color%></span>
+      <div class="dc-color-row">
+        <input type="color" id="dc-sidebar-picker" class="dc-color-picker"
+               value="<%=cfg.sidebar_color~='' and cfg.sidebar_color or '#ffffff'%>">
+        <input type="text"  id="dc-sidebar-text"   class="dc-input dc-color-input"
+               placeholder="#ffffff" value="<%=cfg.sidebar_color%>">
+      </div>
+    </div>
+    <div class="dc-presets">
+      <% for _, c in ipairs({'#ffffff','#f2f3f5','#000000','#0d1117','#1a1a2e','#1e2a3a','#2d2d2d','#161b22'}) do %>
+      <div class="dc-preset" style="background:<%=c%>;border:1px solid rgba(128,128,128,.3)" data-color="<%=c%>" data-target="sidebar" title="<%=c%>"></div>
+      <% end %>
+    </div>
+    <p class="dc-hint"><%:Leave empty to use theme default%></p>
+
+    <div class="dc-field">
+      <span class="dc-field-label"><%:Card color%></span>
+      <div class="dc-color-row">
+        <input type="color" id="dc-card-picker" class="dc-color-picker"
+               value="<%=cfg.card_color~='' and cfg.card_color or '#ffffff'%>">
+        <input type="text"  id="dc-card-text"   class="dc-input dc-color-input"
+               placeholder="#ffffff" value="<%=cfg.card_color%>">
+      </div>
+    </div>
+    <div class="dc-presets">
+      <% for _, c in ipairs({'#ffffff','#f8f9fa','#1c1c1e','#2c2c2e','#0d1117','#161b22','#21262d','#2d333b'}) do %>
+      <div class="dc-preset" style="background:<%=c%>;border:1px solid rgba(128,128,128,.3)" data-color="<%=c%>" data-target="card" title="<%=c%>"></div>
+      <% end %>
+    </div>
+    <p class="dc-hint"><%:Leave empty to use theme default%></p>
   </div>
 
   <div class="dc-card">
@@ -244,7 +292,7 @@ function toast(msg, ok) {
 }
 
 /* immediately apply settings to current page DOM */
-function applyLive(accent, bg, mode, wallpaperUrl) {
+function applyLive(accent, bg, headerC, sidebarC, cardC, mode, wallpaperUrl) {
     var root = document.documentElement;
     var body = document.body;
     if (accent && /^#[0-9a-fA-F]{3,6}$/.test(accent)) {
@@ -258,6 +306,27 @@ function applyLive(accent, bg, mode, wallpaperUrl) {
         root.style.setProperty('--bg', bg);
     } else if (!bg) {
         root.style.removeProperty('--bg');
+    }
+    if (headerC && /^#[0-9a-fA-F]{3,6}$/.test(headerC)) {
+        root.style.setProperty('--header_bg_color', headerC);
+    } else if (!headerC) {
+        root.style.removeProperty('--header_bg_color');
+    }
+    if (sidebarC && /^#[0-9a-fA-F]{3,6}$/.test(sidebarC)) {
+        root.style.setProperty('--sidebar_bg_color', sidebarC);
+        root.style.setProperty('--mainleftbg_color', sidebarC);
+    } else if (!sidebarC) {
+        root.style.removeProperty('--sidebar_bg_color');
+        root.style.removeProperty('--mainleftbg_color');
+    }
+    if (cardC && /^#[0-9a-fA-F]{3,6}$/.test(cardC)) {
+        root.style.setProperty('--sectionbg_color', cardC);
+        root.style.setProperty('--sectionbg_color2', cardC);
+        root.style.setProperty('--card_bg_color', cardC);
+    } else if (!cardC) {
+        root.style.removeProperty('--sectionbg_color');
+        root.style.removeProperty('--sectionbg_color2');
+        root.style.removeProperty('--card_bg_color');
     }
     body.classList.remove('design-dark','design-light');
     if (mode === 'dark')  body.classList.add('design-dark');
@@ -283,14 +352,23 @@ function syncColor(pickerId, textId) {
 }
 syncColor('dc-accent-picker','dc-accent-text');
 syncColor('dc-bg-picker','dc-bg-text');
+syncColor('dc-header-picker','dc-header-text');
+syncColor('dc-sidebar-picker','dc-sidebar-text');
+syncColor('dc-card-picker','dc-card-text');
 
 document.querySelectorAll('.dc-preset').forEach(function(el){
     el.addEventListener('click', function(){
         var c = el.dataset.color, t = el.dataset.target;
-        var textId   = t === 'accent' ? 'dc-accent-text'   : 'dc-bg-text';
-        var pickerId = t === 'accent' ? 'dc-accent-picker' : 'dc-bg-picker';
-        document.getElementById(textId).value   = c;
-        document.getElementById(pickerId).value = c;
+        var map = {
+            accent:  ['dc-accent-text',  'dc-accent-picker'],
+            bg:      ['dc-bg-text',      'dc-bg-picker'],
+            header:  ['dc-header-text',  'dc-header-picker'],
+            sidebar: ['dc-sidebar-text', 'dc-sidebar-picker'],
+            card:    ['dc-card-text',    'dc-card-picker']
+        };
+        var ids = map[t] || map['bg'];
+        document.getElementById(ids[0]).value = c;
+        document.getElementById(ids[1]).value = c;
     });
 });
 
@@ -527,8 +605,11 @@ document.getElementById('dc-save').addEventListener('click', function(){
     var mode   = document.getElementById('dc-mode').value;
     var navbar = document.getElementById('dc-navbar').value;
     var proxy  = document.getElementById('dc-proxy').value;
-    var accent = document.getElementById('dc-accent-text').value.trim();
-    var bg     = document.getElementById('dc-bg-text').value.trim();
+    var accent   = document.getElementById('dc-accent-text').value.trim();
+    var bg       = document.getElementById('dc-bg-text').value.trim();
+    var headerC  = document.getElementById('dc-header-text').value.trim();
+    var sidebarC = document.getElementById('dc-sidebar-text').value.trim();
+    var cardC    = document.getElementById('dc-card-text').value.trim();
 
     var wallpaperMode = '';
     var wallpaperUrl  = '';
@@ -553,6 +634,7 @@ document.getElementById('dc-save').addEventListener('click', function(){
     var body = new URLSearchParams({
         mode: mode, navbar: navbar, navbar_proxy: proxy,
         accent_color: accent, bg_color: bg,
+        header_color: headerC, sidebar_color: sidebarC, card_color: cardC,
         wallpaper_url: wallpaperUrl,
         wallpaper_mode: wallpaperMode,
         wallpaper_interval: wallpaperInt
@@ -569,7 +651,7 @@ document.getElementById('dc-save').addEventListener('click', function(){
         btn.textContent = '<%:Save Changes%>';
         if (d.ok) {
             toast('<%:Saved successfully%>');
-            applyLive(accent, bg, mode, wallpaperUrl);
+            applyLive(accent, bg, headerC, sidebarC, cardC, mode, wallpaperUrl);
         } else {
             toast(d.err || '<%:Save failed%>', false);
         }

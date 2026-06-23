@@ -187,6 +187,15 @@ msgstr "抽象光影"
 msgid "Other"
 msgstr "其他"
 
+msgid "Header color"
+msgstr "顶栏颜色"
+
+msgid "Sidebar color"
+msgstr "侧边栏颜色"
+
+msgid "Card color"
+msgstr "卡片颜色"
+
 msgid "Save Changes"
 msgstr "保存更改"
 
