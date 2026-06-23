@@ -10,6 +10,9 @@ msgstr "这里可以设置主题的模式和更换导航栏的代理工具图标
 msgid "Theme mode"
 msgstr "主题模式"
 
+msgid "Theme Mode"
+msgstr "主题模式"
+
 msgid "Follow System"
 msgstr "跟随系统"
 
@@ -22,20 +25,35 @@ msgstr "强制暗色"
 msgid "You can choose Theme color mode here"
 msgstr "你可以选择喜欢的主题模式"
 
+msgid "Color mode"
+msgstr "配色模式"
+
 msgid "Navigation bar setting"
 msgstr "导航栏设置"
+
+msgid "Navigation bar"
+msgstr "导航栏"
 
 msgid "Display navigation bar"
 msgstr "显示导航栏"
 
+msgid "Display"
+msgstr "显示"
+
 msgid "Close navigation bar"
 msgstr "关闭导航栏"
+
+msgid "Hide"
+msgstr "隐藏"
 
 msgid "The navigation bar is display by default"
 msgstr "默认显示导航栏"
 
 msgid "Navigation bar proxy"
 msgstr "导航栏代理"
+
+msgid "Proxy icon"
+msgstr "代理图标"
 
 msgid "OpenClash by default"
 msgstr "默认 OpenClash"
@@ -45,6 +63,12 @@ msgstr "主题色"
 
 msgid "Custom accent color (hex, e.g. #5ea69b). Leave empty to use default."
 msgstr "自定义主题色（十六进制，如 #5ea69b），留空使用默认值"
+
+msgid "Leave empty to use theme default"
+msgstr "留空使用主题默认值"
+
+msgid "Custom Colors"
+msgstr "自定义颜色"
 
 msgid "Background color"
 msgstr "背景色"
@@ -58,5 +82,116 @@ msgstr "壁纸地址"
 msgid "Wallpaper image URL (http/https or absolute path). Leave empty to disable."
 msgstr "壁纸图片地址（http/https 或绝对路径），留空禁用壁纸"
 
+msgid "Wallpaper"
+msgstr "壁纸"
+
+msgid "Source"
+msgstr "来源"
+
+msgid "None"
+msgstr "无壁纸"
+
+msgid "Custom URL"
+msgstr "自定义地址"
+
+msgid "Today"
+msgstr "今日必应"
+
+msgid "Random (recent 30 days)"
+msgstr "随机（近30天）"
+
+msgid "No wallpaper. Background color will be used."
+msgstr "无壁纸，将使用背景色"
+
+msgid "Upload"
+msgstr "上传"
+
+msgid "Click or drag image here"
+msgstr "点击或拖拽图片至此"
+
+msgid "max 40 MB"
+msgstr "最大 40 MB"
+
+msgid "Upload successful"
+msgstr "上传成功"
+
+msgid "Upload failed"
+msgstr "上传失败"
+
+msgid "File too large (max 40MB)"
+msgstr "文件过大（最大 40MB）"
+
+msgid "No uploaded wallpapers yet"
+msgstr "暂无已上传的壁纸"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Delete failed"
+msgstr "删除失败"
+
+msgid "Clear wallpaper"
+msgstr "清除壁纸"
+
+msgid "Auto refresh"
+msgstr "自动刷新"
+
+msgid "Never"
+msgstr "不刷新"
+
+msgid "Every 1 hour"
+msgstr "每1小时"
+
+msgid "Every 6 hours"
+msgstr "每6小时"
+
+msgid "Every 24 hours"
+msgstr "每24小时"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Loading Bing wallpapers..."
+msgstr "正在加载必应壁纸..."
+
+msgid "Failed to load. Check router network."
+msgstr "加载失败，请检查路由器网络"
+
+msgid "Failed to load"
+msgstr "加载失败"
+
+msgid "No wallpapers in this category"
+msgstr "该分类暂无壁纸"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Nature"
+msgstr "自然"
+
+msgid "Ocean"
+msgstr "海洋"
+
+msgid "Wildlife"
+msgstr "野生动物"
+
+msgid "City"
+msgstr "城市"
+
+msgid "Heritage"
+msgstr "人文古迹"
+
+msgid "Abstract"
+msgstr "抽象光影"
+
+msgid "Other"
+msgstr "其他"
+
 msgid "Save Changes"
 msgstr "保存更改"
+
+msgid "Saved successfully"
+msgstr "保存成功"
+
+msgid "Save failed"
+msgstr "保存失败"
