@@ -332,8 +332,12 @@ function applyLive(accent, bg, headerC, sidebarC, cardC, mode, wallpaperUrl) {
     if (mode === 'dark')  body.classList.add('design-dark');
     if (mode === 'light') body.classList.add('design-light');
     if (wallpaperUrl && /^(https?:\/\/|\/)/.test(wallpaperUrl)) {
-        root.style.setProperty('--bg-image', "url('" + wallpaperUrl + "')");
         body.classList.add('design-wallpaper');
+        var img = new Image();
+        img.onload = function() {
+            root.style.setProperty('--bg-image', "url('" + wallpaperUrl + "')");
+        };
+        img.src = wallpaperUrl;
     } else {
         root.style.removeProperty('--bg-image');
         body.classList.remove('design-wallpaper');
@@ -497,7 +501,12 @@ function bingThumb(img) {
         ? 'https://bing.com' + img.urlbase + '_640x360.jpg'
         : 'https://bing.com' + img.url.replace(/_1920x1080(\.\w+)/, '_640x360$1').split('&rf=')[0];
 }
-function bingFull(img) { return 'https://bing.com' + img.url; }
+function bingFull(img) {
+    var u = img.urlbase
+        ? 'https://bing.com' + img.urlbase + '_1920x1080.jpg'
+        : 'https://bing.com' + img.url.replace(/_UHD(\.\w+)/, '_1920x1080$1').split('&rf=')[0];
+    return u;
+}
 
 function renderBingGrid(cat) {
     bingActiveCat = cat;
