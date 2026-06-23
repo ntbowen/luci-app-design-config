@@ -3,4 +3,16 @@
 sed -i 's/cbi.submit\"] = true/cbi.submit\"] = \"1\"/g' /usr/lib/lua/luci/dispatcher.lua
 
 rm -f /tmp/luci-indexcache
+
+mode=$(uci -q get design.@global[0].mode || echo "normal")
+navbar=$(uci -q get design.@global[0].navbar || echo "display")
+navbar_proxy=$(uci -q get design.@global[0].navbar_proxy || echo "openclash")
+accent_color=$(uci -q get design.@global[0].accent_color || echo "")
+bg_color=$(uci -q get design.@global[0].bg_color || echo "")
+wallpaper_url=$(uci -q get design.@global[0].wallpaper_url || echo "")
+
+cat > /www/luci-static/design/config.json <<EOF
+{"mode":"${mode}","navbar":"${navbar}","navbar_proxy":"${navbar_proxy}","accent_color":"${accent_color}","bg_color":"${bg_color}","wallpaper_url":"${wallpaper_url}"}
+EOF
+
 exit 0

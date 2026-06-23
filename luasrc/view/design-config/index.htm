@@ -1,0 +1,597 @@
+<%+header%>
+<style>
+.dc-page{max-width:780px;margin:0 auto;padding:16px 16px 32px}
+.dc-card{background:var(--sectionbg_color,#fff);border-radius:12px;padding:24px;
+         margin-bottom:16px;box-shadow:var(--section_shaddow,0 2px 8px rgba(0,0,0,.06));
+         border:var(--section_border,1px solid #e6e9ef)}
+.dc-card h3{margin:0 0 20px;font-size:.95rem;font-weight:600;
+            color:var(--active_color,#5ea69b);
+            border-bottom:2px solid var(--active_color,#5ea69b);padding-bottom:8px}
+.dc-field{display:grid;grid-template-columns:130px 1fr;align-items:center;
+          gap:10px;margin-bottom:16px}
+.dc-field-label{font-size:.875rem;color:var(--text_color,#444);font-weight:500}
+.dc-select,.dc-input{width:100%;padding:7px 10px;border-radius:6px;box-sizing:border-box;
+  border:var(--input_border,1px solid #ddd);background:var(--inputbg_color,#fff);
+  color:var(--inputtext_color,#333);font-size:.875rem}
+.dc-color-row{display:flex;align-items:center;gap:8px}
+.dc-color-picker{width:38px;height:34px;border:none;border-radius:6px;cursor:pointer;
+                 padding:2px;background:transparent;flex-shrink:0}
+.dc-color-input{flex:1}
+.dc-presets{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 2px 140px}
+.dc-preset{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;
+           transition:border-color .15s;flex-shrink:0}
+.dc-preset:hover,.dc-preset.active{border-color:var(--text_color,#333)}
+.dc-hint{font-size:.78rem;color:#999;margin:0 0 16px 140px}
+.dc-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.dc-tab{padding:5px 16px;border-radius:20px;border:1px solid var(--border_color,#ddd);
+        cursor:pointer;font-size:.85rem;background:var(--inputbg_color,#f5f5f5);
+        color:var(--text_color,#444);transition:all .15s;white-space:nowrap}
+.dc-tab.active{background:var(--active_color,#5ea69b);color:#fff;border-color:transparent}
+.dc-panel{display:none}
+.dc-panel.active{display:block}
+.dc-upload-zone{border:2px dashed var(--border_color,#ccc);border-radius:8px;
+                padding:28px;text-align:center;cursor:pointer;transition:border-color .15s;
+                color:#999;font-size:.875rem;user-select:none}
+.dc-upload-zone:hover,.dc-upload-zone.dragover{border-color:var(--active_color,#5ea69b);
+                                               color:var(--active_color,#5ea69b)}
+.dc-upload-icon{font-size:2rem;margin-bottom:8px}
+.dc-upload-zone input[type=file]{display:none}
+.dc-preview-wrap{margin-top:12px;position:relative;display:none}
+.dc-preview-wrap img{width:100%;max-height:220px;object-fit:contain;border-radius:8px;display:block;background:rgba(0,0,0,.05)}
+.dc-preview-remove{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.55);
+                   color:#fff;border:none;border-radius:50%;width:24px;height:24px;
+                   cursor:pointer;font-size:14px;line-height:24px;text-align:center;padding:0}
+.dc-bing-cats{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.dc-bing-cat{padding:4px 12px;border-radius:16px;border:1px solid var(--border_color,#ddd);
+             cursor:pointer;font-size:.8rem;background:var(--inputbg_color,#f5f5f5);
+             color:var(--text_color,#444);transition:all .15s;white-space:nowrap}
+.dc-bing-cat.active{background:var(--active_color,#5ea69b);color:#fff;border-color:transparent}
+.dc-bing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+              gap:10px;margin-top:10px}
+.dc-bing-item{position:relative;border-radius:8px;overflow:hidden;cursor:pointer;
+              aspect-ratio:16/9;border:3px solid transparent;transition:border-color .15s}
+.dc-bing-item:hover,.dc-bing-item.selected{border-color:var(--active_color,#5ea69b)}
+.dc-bing-item img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+.dc-bing-item-title{position:absolute;bottom:0;left:0;right:0;
+                    background:rgba(0,0,0,.5);color:#fff;font-size:.7rem;
+                    padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-loading{text-align:center;padding:24px;color:#999;font-size:.875rem}
+.dc-actions{display:flex;align-items:center;gap:10px;margin-top:16px}
+.dc-btn{padding:8px 22px;border-radius:6px;border:none;cursor:pointer;
+        font-size:.875rem;font-weight:500;transition:opacity .15s}
+.dc-btn:hover{opacity:.85}
+.dc-btn:disabled{opacity:.5;cursor:default}
+.dc-btn-primary{background:var(--active_color,#5ea69b);color:#fff}
+.dc-btn-ghost{background:transparent;color:var(--text_color,#555);
+              border:1px solid var(--border_color,#ddd)}
+.dc-footer{display:flex;justify-content:flex-end;padding:4px 0 8px}
+.dc-toast{position:fixed;padding:10px 18px;border-radius:8px;
+          background:#323232;color:#fff;font-size:.875rem;z-index:9999;
+          opacity:0;transition:opacity .25s;pointer-events:none;
+          box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.dc-toast.show{opacity:1}
+.dc-lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+             gap:8px;margin-top:12px}
+.dc-lib-item{position:relative;border-radius:8px;overflow:hidden;cursor:pointer;
+             aspect-ratio:16/9;border:3px solid transparent;transition:border-color .15s;
+             background:rgba(0,0,0,.08)}
+.dc-lib-item:hover,.dc-lib-item.selected{border-color:var(--active_color,#5ea69b)}
+.dc-lib-item img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+.dc-lib-del{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.6);
+            color:#fff;border:none;border-radius:50%;width:20px;height:20px;
+            cursor:pointer;font-size:11px;line-height:20px;text-align:center;
+            padding:0;z-index:2}
+.dc-lib-empty{color:#999;font-size:.85rem;padding:12px 0}
+</style>
+
+<div class="dc-page">
+
+  <div class="dc-card">
+    <h3><%:Theme Mode%></h3>
+    <div class="dc-field">
+      <span class="dc-field-label"><%:Color mode%></span>
+      <select id="dc-mode" class="dc-select">
+        <option value="normal" <%=cfg.mode=='normal' and 'selected' or ''%>><%:Follow System%></option>
+        <option value="light"  <%=cfg.mode=='light'  and 'selected' or ''%>><%:Force Light%></option>
+        <option value="dark"   <%=cfg.mode=='dark'   and 'selected' or ''%>><%:Force Dark%></option>
+      </select>
+    </div>
+    <div class="dc-field">
+      <span class="dc-field-label"><%:Navigation bar%></span>
+      <select id="dc-navbar" class="dc-select">
+        <option value="display" <%=cfg.navbar=='display' and 'selected' or ''%>><%:Display%></option>
+        <option value="close"   <%=cfg.navbar=='close'   and 'selected' or ''%>><%:Hide%></option>
+      </select>
+    </div>
+    <div class="dc-field">
+      <span class="dc-field-label"><%:Proxy icon%></span>
+      <select id="dc-proxy" class="dc-select">
+        <% for _, p in ipairs({'openclash','shadowsocksr','vssr','passwall','passwall2'}) do %>
+        <option value="<%=p%>" <%=cfg.navbar_proxy==p and 'selected' or ''%>><%=p%></option>
+        <% end %>
+      </select>
+    </div>
+  </div>
+
+  <div class="dc-card">
+    <h3><%:Custom Colors%></h3>
+    <div class="dc-field">
+      <span class="dc-field-label"><%:Accent color%></span>
+      <div class="dc-color-row">
+        <input type="color" id="dc-accent-picker" class="dc-color-picker"
+               value="<%=cfg.accent_color~='' and cfg.accent_color or '#5ea69b'%>">
+        <input type="text"  id="dc-accent-text"   class="dc-input dc-color-input"
+               placeholder="#5ea69b" value="<%=cfg.accent_color%>">
+      </div>
+    </div>
+    <div class="dc-presets">
+      <% for _, c in ipairs({'#5ea69b','#42b98a','#4a9eff','#9b59b6','#e05c5c','#f39c12','#1abc9c','#e74c3c'}) do %>
+      <div class="dc-preset" style="background:<%=c%>" data-color="<%=c%>" data-target="accent" title="<%=c%>"></div>
+      <% end %>
+    </div>
+    <p class="dc-hint"><%:Leave empty to use theme default%></p>
+
+    <div class="dc-field">
+      <span class="dc-field-label"><%:Background color%></span>
+      <div class="dc-color-row">
+        <input type="color" id="dc-bg-picker" class="dc-color-picker"
+               value="<%=cfg.bg_color~='' and cfg.bg_color or '#f1f4f5'%>">
+        <input type="text"  id="dc-bg-text"   class="dc-input dc-color-input"
+               placeholder="#f1f4f5" value="<%=cfg.bg_color%>">
+      </div>
+    </div>
+    <div class="dc-presets">
+      <% for _, c in ipairs({'#f1f4f5','#e8f4f0','#eef2ff','#fef9ec','#000000','#0d1117','#1a1a2e','#16213e'}) do %>
+      <div class="dc-preset" style="background:<%=c%>" data-color="<%=c%>" data-target="bg" title="<%=c%>"></div>
+      <% end %>
+    </div>
+    <p class="dc-hint"><%:Leave empty to use theme default%></p>
+  </div>
+
+  <div class="dc-card">
+    <h3><%:Wallpaper%></h3>
+    <div class="dc-tabs">
+      <div class="dc-tab <%=cfg.wallpaper_mode=='' and cfg.wallpaper_url=='' and 'active' or ''%>" data-panel="none"><%:None%></div>
+      <div class="dc-tab <%=cfg.wallpaper_mode=='custom' and 'active' or ''%>" data-panel="custom"><%:Custom URL%></div>
+      <div class="dc-tab <%=cfg.wallpaper_mode=='upload' and 'active' or ''%>" data-panel="upload"><%:Upload%></div>
+      <div class="dc-tab <%=(cfg.wallpaper_mode=='bing_daily' or cfg.wallpaper_mode=='bing_random') and 'active' or ''%>" data-panel="bing">Bing</div>
+    </div>
+
+    <div id="dc-panel-none" class="dc-panel <%=cfg.wallpaper_mode=='' and cfg.wallpaper_url=='' and 'active' or ''%>">
+      <p style="color:#999;font-size:.875rem;margin:0"><%:No wallpaper. Background color will be used.%></p>
+    </div>
+
+    <div id="dc-panel-custom" class="dc-panel <%=cfg.wallpaper_mode=='custom' and 'active' or ''%>">
+      <div class="dc-field">
+        <span class="dc-field-label">URL</span>
+        <input type="text" id="dc-wallpaper-url" class="dc-input"
+               placeholder="https://example.com/bg.jpg"
+               value="<%=cfg.wallpaper_mode=='custom' and cfg.wallpaper_url or ''%>">
+      </div>
+    </div>
+
+    <div id="dc-panel-upload" class="dc-panel <%=cfg.wallpaper_mode=='upload' and 'active' or ''%>">
+      <div class="dc-upload-zone" id="dc-drop-zone">
+        <input type="file" id="dc-file-input" accept="image/jpeg,image/png,image/webp" name="file">
+        <div class="dc-upload-icon">&#128247;</div>
+        <div><%:Click or drag image here%></div>
+        <div style="font-size:.78rem;margin-top:4px;color:#aaa">JPG / PNG / WebP &nbsp;·&nbsp; <%:max 40 MB%></div>
+      </div>
+      <div class="dc-lib-grid" id="dc-lib-grid"></div>
+      <input type="hidden" id="dc-upload-url"
+             value="<%=cfg.wallpaper_mode=='upload' and cfg.wallpaper_url or ''%>">
+    </div>
+
+    <div id="dc-panel-bing" class="dc-panel <%=(cfg.wallpaper_mode=='bing_daily' or cfg.wallpaper_mode=='bing_random') and 'active' or ''%>">
+      <div class="dc-field" style="margin-bottom:10px">
+        <span class="dc-field-label"><%:Source%></span>
+        <select id="dc-bing-mode" class="dc-select">
+          <option value="bing_daily"  <%=cfg.wallpaper_mode=='bing_daily'  and 'selected' or ''%>><%:Today%></option>
+          <option value="bing_random" <%=cfg.wallpaper_mode=='bing_random' and 'selected' or ''%>><%:Random (recent 30 days)%></option>
+        </select>
+      </div>
+      <div class="dc-field">
+        <span class="dc-field-label"><%:Auto refresh%></span>
+        <select id="dc-bing-interval" class="dc-select">
+          <option value=""   <%=cfg.wallpaper_interval==''   and 'selected' or ''%>><%:Never%></option>
+          <option value="1"  <%=cfg.wallpaper_interval=='1'  and 'selected' or ''%>><%:Every 1 hour%></option>
+          <option value="6"  <%=cfg.wallpaper_interval=='6'  and 'selected' or ''%>><%:Every 6 hours%></option>
+          <option value="24" <%=cfg.wallpaper_interval=='24' and 'selected' or ''%>><%:Every 24 hours%></option>
+        </select>
+      </div>
+      <div id="dc-bing-grid-wrap">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+          <div class="dc-bing-cats" id="dc-bing-cats"></div>
+          <button class="dc-btn dc-btn-ghost" id="dc-bing-refresh" style="padding:4px 12px;font-size:.8rem;flex-shrink:0;margin-left:8px">&#8635; <%:Refresh%></button>
+        </div>
+        <div class="dc-loading" id="dc-bing-loading"><%:Loading Bing wallpapers...%></div>
+        <div class="dc-bing-grid" id="dc-bing-grid" style="display:none"></div>
+      </div>
+    </div>
+
+    <div class="dc-actions">
+      <button class="dc-btn dc-btn-ghost" id="dc-clear-wallpaper">&#215; <%:Clear wallpaper%></button>
+    </div>
+  </div>
+
+  <div class="dc-footer">
+    <button class="dc-btn dc-btn-primary" id="dc-save" style="min-width:110px"><%:Save Changes%></button>
+  </div>
+</div>
+
+<div class="dc-toast" id="dc-toast"></div>
+
+<script>
+(function(){
+var SAVE_URL   = '<%=luci.dispatcher.build_url("admin","system","design-config","save")%>';
+var UPLOAD_URL = '<%=luci.dispatcher.build_url("admin","system","design-config","upload")%>';
+var LIST_URL   = '<%=luci.dispatcher.build_url("admin","system","design-config","list_uploads")%>';
+var DELETE_URL = '<%=luci.dispatcher.build_url("admin","system","design-config","delete_upload")%>';
+var BING_URL   = '<%=luci.dispatcher.build_url("admin","system","design-config","bing")%>';
+
+/* toast with dynamic position to avoid navbar overlap */
+function toast(msg, ok) {
+    var el = document.getElementById('dc-toast');
+    var nav = document.querySelector('.navbar');
+    var navH = (nav && nav.style.display !== 'none') ? (nav.offsetHeight || 52) : 0;
+    el.style.bottom = (24 + navH) + 'px';
+    el.style.right  = '24px';
+    el.textContent  = msg;
+    el.style.background = ok === false ? '#c0392b' : '#323232';
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.classList.remove('show'); }, 2500);
+}
+
+/* immediately apply settings to current page DOM */
+function applyLive(accent, bg, mode, wallpaperUrl) {
+    var root = document.documentElement;
+    var body = document.body;
+    if (accent && /^#[0-9a-fA-F]{3,6}$/.test(accent)) {
+        root.style.setProperty('--active_color', accent);
+        root.style.setProperty('--progressbar',  accent);
+    } else if (!accent) {
+        root.style.removeProperty('--active_color');
+        root.style.removeProperty('--progressbar');
+    }
+    if (bg && /^#[0-9a-fA-F]{3,6}$/.test(bg)) {
+        root.style.setProperty('--bg', bg);
+    } else if (!bg) {
+        root.style.removeProperty('--bg');
+    }
+    body.classList.remove('design-dark','design-light');
+    if (mode === 'dark')  body.classList.add('design-dark');
+    if (mode === 'light') body.classList.add('design-light');
+    if (wallpaperUrl && /^(https?:\/\/|\/)/.test(wallpaperUrl)) {
+        root.style.setProperty('--bg-image', "url('" + wallpaperUrl + "')");
+        body.classList.add('design-wallpaper');
+    } else {
+        root.style.removeProperty('--bg-image');
+        body.classList.remove('design-wallpaper');
+    }
+}
+
+/* color pickers */
+function syncColor(pickerId, textId) {
+    var picker = document.getElementById(pickerId);
+    var text   = document.getElementById(textId);
+    if (!picker || !text) return;
+    picker.addEventListener('input', function(){ text.value = picker.value; });
+    text.addEventListener('input', function(){
+        if (/^#[0-9a-fA-F]{6}$/.test(text.value)) picker.value = text.value;
+    });
+}
+syncColor('dc-accent-picker','dc-accent-text');
+syncColor('dc-bg-picker','dc-bg-text');
+
+document.querySelectorAll('.dc-preset').forEach(function(el){
+    el.addEventListener('click', function(){
+        var c = el.dataset.color, t = el.dataset.target;
+        var textId   = t === 'accent' ? 'dc-accent-text'   : 'dc-bg-text';
+        var pickerId = t === 'accent' ? 'dc-accent-picker' : 'dc-bg-picker';
+        document.getElementById(textId).value   = c;
+        document.getElementById(pickerId).value = c;
+    });
+});
+
+/* wallpaper tabs */
+var activePanel = document.querySelector('.dc-tab.active') ?
+    document.querySelector('.dc-tab.active').dataset.panel : 'none';
+
+document.querySelectorAll('.dc-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+        document.querySelectorAll('.dc-tab').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.dc-panel').forEach(function(p){ p.classList.remove('active'); });
+        tab.classList.add('active');
+        activePanel = tab.dataset.panel;
+        document.getElementById('dc-panel-' + activePanel).classList.add('active');
+        if (activePanel === 'bing') loadBing();
+    });
+});
+
+/* upload library */
+var dropZone    = document.getElementById('dc-drop-zone');
+var fileInput   = document.getElementById('dc-file-input');
+var uploadedUrl = document.getElementById('dc-upload-url');
+var libGrid     = document.getElementById('dc-lib-grid');
+
+function renderUploadGrid(items) {
+    libGrid.innerHTML = '';
+    if (!items.length) {
+        libGrid.innerHTML = '<div class="dc-lib-empty"><%:No uploaded wallpapers yet%></div>';
+        return;
+    }
+    items.forEach(function(item) {
+        var div = document.createElement('div');
+        div.className = 'dc-lib-item';
+        if (item.url === uploadedUrl.value) div.classList.add('selected');
+        div.innerHTML = '<img src="' + item.url + '" loading="lazy">' +
+            '<button class="dc-lib-del" data-name="' + item.name + '" title="<%:Delete%>">&#10005;</button>';
+        div.addEventListener('click', function(e) {
+            if (e.target.classList.contains('dc-lib-del')) return;
+            document.querySelectorAll('.dc-lib-item').forEach(function(d){ d.classList.remove('selected'); });
+            div.classList.add('selected');
+            uploadedUrl.value = item.url;
+        });
+        div.querySelector('.dc-lib-del').addEventListener('click', function(e) {
+            e.stopPropagation();
+            var name = e.target.dataset.name;
+            fetch(DELETE_URL, { method: 'POST',
+                headers: {'Content-Type':'application/x-www-form-urlencoded'},
+                body: 'name=' + encodeURIComponent(name) })
+            .then(function(r){ return r.json(); })
+            .then(function(d){
+                if (d.ok) {
+                    if (uploadedUrl.value === item.url) uploadedUrl.value = '';
+                    loadUploads();
+                } else { toast(d.err || '<%:Delete failed%>', false); }
+            });
+        });
+        libGrid.appendChild(div);
+    });
+}
+
+function loadUploads() {
+    fetch(LIST_URL)
+        .then(function(r){ return r.json(); })
+        .then(function(items){ renderUploadGrid(items); })
+        .catch(function(){ libGrid.innerHTML = '<div class="dc-lib-empty"><%:Failed to load%></div>'; });
+}
+
+dropZone.addEventListener('click', function(){ fileInput.click(); });
+dropZone.addEventListener('dragover',  function(e){ e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', function(){  dropZone.classList.remove('dragover'); });
+dropZone.addEventListener('drop', function(e){
+    e.preventDefault(); dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) doUpload(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', function(){ if (fileInput.files[0]) doUpload(fileInput.files[0]); });
+
+function doUpload(file) {
+    if (file.size > 40 * 1024 * 1024) { toast('<%:File too large (max 40MB)%>', false); return; }
+    var fd = new FormData();
+    fd.append('file', file, file.name);
+    dropZone.style.opacity = '0.5';
+    fetch(UPLOAD_URL, { method: 'POST', body: fd })
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+            dropZone.style.opacity = '';
+            if (d.ok) {
+                uploadedUrl.value = d.url;
+                loadUploads();
+                toast('<%:Upload successful%>');
+            } else {
+                toast(d.err || '<%:Upload failed%>', false);
+            }
+        })
+        .catch(function(){ dropZone.style.opacity = ''; toast('<%:Upload failed%>', false); });
+}
+
+/* Bing - flat grid + category tabs */
+var bingSelected = '<%=(cfg.wallpaper_mode=="bing_daily" or cfg.wallpaper_mode=="bing_random") and cfg.wallpaper_url or ""  %>';
+var bingLoaded   = false;
+var bingAllImgs  = [];
+var bingActiveCat = 'all';
+
+/* keyword → category map (Chinese & English) */
+var BING_CAT_RULES = [
+    { id:'nature',   label:'<%:Nature%>',      words:['山','森林','林','湖','河','草','花','雪','冰川','瀑布','云','日出','日落','海岸','沙漠','峡谷','湿地','苔原','forest','mountain','lake','river','snow','glacier','waterfall','sunrise','sunset','canyon','meadow','valley','reef','coral'] },
+    { id:'ocean',    label:'<%:Ocean%>',        words:['海','洋','珊瑚','礁','海豚','鲸','水下','浮潜','海湾','渔','海岸','island','ocean','sea','underwater','whale','dolphin','coral','beach','bay','lagoon','atoll'] },
+    { id:'animal',   label:'<%:Wildlife%>',     words:['鸟','兽','动物','企鹅','熊','豹','虎','狮','鹿','象','猴','狐','鹰','鱼','昆虫','蝴蝶','猫头鹰','bird','animal','penguin','bear','leopard','tiger','lion','deer','elephant','fox','eagle','butterfly','owl','wolf','whale'] },
+    { id:'city',     label:'<%:City%>',         words:['城市','都市','街','桥','夜景','建筑','摩天','广场','港','市区','灯','city','urban','bridge','night','skyline','skyscraper','street','downtown','harbor','architecture','tower','boulevard'] },
+    { id:'heritage', label:'<%:Heritage%>',     words:['古','寺','庙','遗址','长城','宫殿','堡','废墟','考古','历史','传统','圆明园','故宫','temple','palace','castle','ruin','ancient','heritage','fortress','monastery','cathedral','mosque','shrine'] },
+    { id:'abstract', label:'<%:Abstract%>',     words:['光','霞','彩','极光','星空','银河','宇宙','烟火','倒影','抽象','northern lights','aurora','galaxy','milky way','cosmos','reflection','fog','mist','abstract','firework','lightning'] }
+];
+
+function bingClassify(img) {
+    var text = ((img.copyright || '') + ' ' + (img.title || '')).toLowerCase();
+    for (var i = 0; i < BING_CAT_RULES.length; i++) {
+        var rule = BING_CAT_RULES[i];
+        for (var j = 0; j < rule.words.length; j++) {
+            if (text.indexOf(rule.words[j].toLowerCase()) >= 0) return rule.id;
+        }
+    }
+    return 'other';
+}
+
+function bingThumb(img) {
+    return img.urlbase
+        ? 'https://bing.com' + img.urlbase + '_640x360.jpg'
+        : 'https://bing.com' + img.url.replace(/_1920x1080(\.\w+)/, '_640x360$1').split('&rf=')[0];
+}
+function bingFull(img) { return 'https://bing.com' + img.url; }
+
+function renderBingGrid(cat) {
+    bingActiveCat = cat;
+    var grid = document.getElementById('dc-bing-grid');
+    grid.innerHTML = '';
+    var list = cat === 'all' ? bingAllImgs
+        : bingAllImgs.filter(function(x){ return x._cat === cat; });
+    if (!list.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;color:#999;font-size:.85rem;padding:8px 0"><%:No wallpapers in this category%></div>';
+        return;
+    }
+    list.forEach(function(img) {
+        var fullUrl  = bingFull(img);
+        var thumbUrl = bingThumb(img);
+        var d = document.createElement('div');
+        d.className = 'dc-bing-item' + (fullUrl === bingSelected ? ' selected' : '');
+        d.innerHTML = '<img src="' + thumbUrl + '" loading="lazy">' +
+            '<div class="dc-bing-item-title">' +
+            (img.copyright || '').replace(/\s*©.*/,'').trim() + '</div>';
+        d.addEventListener('click', function(){
+            document.querySelectorAll('.dc-bing-item').forEach(function(x){ x.classList.remove('selected'); });
+            d.classList.add('selected');
+            bingSelected = fullUrl;
+        });
+        grid.appendChild(d);
+    });
+}
+
+function buildBingCats() {
+    var catsEl = document.getElementById('dc-bing-cats');
+    catsEl.innerHTML = '';
+    /* count per category */
+    var counts = { all: bingAllImgs.length };
+    BING_CAT_RULES.forEach(function(r){ counts[r.id] = 0; });
+    counts.other = 0;
+    bingAllImgs.forEach(function(img){ counts[img._cat] = (counts[img._cat] || 0) + 1; });
+    /* all tab */
+    var tabs = [{ id:'all', label:'<%:All%>' }];
+    BING_CAT_RULES.forEach(function(r){ if (counts[r.id] > 0) tabs.push(r); });
+    if (counts.other > 0) tabs.push({ id:'other', label:'<%:Other%>' });
+    tabs.forEach(function(t) {
+        var btn = document.createElement('button');
+        btn.className = 'dc-bing-cat' + (t.id === bingActiveCat ? ' active' : '');
+        btn.textContent = t.label + (counts[t.id] ? ' ' + counts[t.id] : '');
+        btn.addEventListener('click', function(){
+            document.querySelectorAll('.dc-bing-cat').forEach(function(b){ b.classList.remove('active'); });
+            btn.classList.add('active');
+            renderBingGrid(t.id);
+        });
+        catsEl.appendChild(btn);
+    });
+}
+
+function loadBing(nocache) {
+    if (bingLoaded && !nocache) return;
+    var grid    = document.getElementById('dc-bing-grid');
+    var loading = document.getElementById('dc-bing-loading');
+    var url = nocache ? (BING_URL + '?nocache=' + Date.now()) : BING_URL;
+    loading.style.display = '';
+    loading.textContent   = '<%:Loading Bing wallpapers...%>';
+    grid.style.display    = 'none';
+    fetch(url)
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+            if (!data.images || !data.images.length) throw new Error('empty');
+            bingAllImgs = data.images;
+            bingAllImgs.forEach(function(img){ img._cat = bingClassify(img); });
+            bingLoaded = true;
+            loading.style.display = 'none';
+            grid.style.display    = '';
+            buildBingCats();
+            renderBingGrid(bingActiveCat);
+        })
+        .catch(function(){
+            loading.textContent = '<%:Failed to load. Check router network.%>';
+        });
+}
+
+document.getElementById('dc-bing-refresh').addEventListener('click', function(){
+    bingLoaded = false;
+    bingAllImgs = [];
+    bingActiveCat = 'all';
+    document.getElementById('dc-bing-grid').innerHTML = '';
+    document.getElementById('dc-bing-cats').innerHTML = '';
+    loadBing(true);
+});
+
+/* clear wallpaper */
+document.getElementById('dc-clear-wallpaper').addEventListener('click', function(){
+    document.getElementById('dc-wallpaper-url').value = '';
+    uploadedUrl.value = '';
+    bingSelected      = '';
+    document.querySelectorAll('.dc-lib-item').forEach(function(d){ d.classList.remove('selected'); });
+    document.querySelectorAll('.dc-bing-item').forEach(function(d){ d.classList.remove('selected'); });
+    document.querySelectorAll('.dc-tab').forEach(function(t){ t.classList.remove('active'); });
+    document.querySelectorAll('.dc-panel').forEach(function(p){ p.classList.remove('active'); });
+    document.querySelector('.dc-tab[data-panel="none"]').classList.add('active');
+    document.getElementById('dc-panel-none').classList.add('active');
+    activePanel = 'none';
+});
+
+/* save */
+document.getElementById('dc-save').addEventListener('click', function(){
+    var btn    = document.getElementById('dc-save');
+    var mode   = document.getElementById('dc-mode').value;
+    var navbar = document.getElementById('dc-navbar').value;
+    var proxy  = document.getElementById('dc-proxy').value;
+    var accent = document.getElementById('dc-accent-text').value.trim();
+    var bg     = document.getElementById('dc-bg-text').value.trim();
+
+    var wallpaperMode = '';
+    var wallpaperUrl  = '';
+    var wallpaperInt  = '';
+
+    var panel = activePanel;
+    if (panel === 'custom') {
+        wallpaperMode = 'custom';
+        wallpaperUrl  = document.getElementById('dc-wallpaper-url').value.trim();
+    } else if (panel === 'upload') {
+        wallpaperMode = 'upload';
+        wallpaperUrl  = uploadedUrl.value;
+    } else if (panel === 'bing') {
+        wallpaperMode = document.getElementById('dc-bing-mode').value;
+        wallpaperUrl  = bingSelected;
+        wallpaperInt  = document.getElementById('dc-bing-interval').value;
+    }
+
+    btn.disabled = true;
+    btn.textContent = '...';
+
+    var body = new URLSearchParams({
+        mode: mode, navbar: navbar, navbar_proxy: proxy,
+        accent_color: accent, bg_color: bg,
+        wallpaper_url: wallpaperUrl,
+        wallpaper_mode: wallpaperMode,
+        wallpaper_interval: wallpaperInt
+    });
+
+    fetch(SAVE_URL, {
+        method: 'POST',
+        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+        body: body.toString()
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+        btn.disabled    = false;
+        btn.textContent = '<%:Save Changes%>';
+        if (d.ok) {
+            toast('<%:Saved successfully%>');
+            applyLive(accent, bg, mode, wallpaperUrl);
+        } else {
+            toast(d.err || '<%:Save failed%>', false);
+        }
+    })
+    .catch(function(){
+        btn.disabled    = false;
+        btn.textContent = '<%:Save Changes%>';
+        toast('<%:Save failed%>', false);
+    });
+});
+
+/* init */
+if (activePanel === 'bing') loadBing();
+if (activePanel === 'upload') loadUploads();
+document.querySelectorAll('.dc-tab').forEach(function(tab){
+    tab._origClick = tab.onclick;
+});
+document.querySelector('.dc-tab[data-panel="upload"]') &&
+    document.querySelector('.dc-tab[data-panel="upload"]').addEventListener('click', function(){
+        setTimeout(loadUploads, 0);
+    });
+
+})();
+</script>
+<%+footer%>

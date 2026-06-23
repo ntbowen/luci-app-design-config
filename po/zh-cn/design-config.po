@@ -40,5 +40,23 @@ msgstr "导航栏代理"
 msgid "OpenClash by default"
 msgstr "默认 OpenClash"
 
+msgid "Accent color"
+msgstr "主题色"
+
+msgid "Custom accent color (hex, e.g. #5ea69b). Leave empty to use default."
+msgstr "自定义主题色（十六进制，如 #5ea69b），留空使用默认值"
+
+msgid "Background color"
+msgstr "背景色"
+
+msgid "Custom background color (hex). Leave empty to use default."
+msgstr "自定义背景色（十六进制），留空使用默认值"
+
+msgid "Wallpaper URL"
+msgstr "壁纸地址"
+
+msgid "Wallpaper image URL (http/https or absolute path). Leave empty to disable."
+msgstr "壁纸图片地址（http/https 或绝对路径），留空禁用壁纸"
+
 msgid "Save Changes"
 msgstr "保存更改"

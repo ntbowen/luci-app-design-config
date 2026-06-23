@@ -1,4 +1,9 @@
 config global
-	option mode 'dark'
+	option mode 'normal'
 	option navbar 'display'
 	option navbar_proxy 'openclash'
+	option accent_color ''
+	option bg_color ''
+	option wallpaper_url ''
+	option wallpaper_mode ''
+	option wallpaper_interval ''
